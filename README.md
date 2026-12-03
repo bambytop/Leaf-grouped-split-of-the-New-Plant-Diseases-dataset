@@ -1,8 +1,6 @@
 # Leaf-grouped split of the New Plant Diseases dataset
 
-This repository accompanies the manuscript
-
-> Priambodo, B., Fadlil, A., & Sunardi. *A Data-Centric Pipeline for Hard Classes in Leaf Disease Classification: A Multi-Seed Audit of Performance and Grad-CAM Attention.* Submitted to the Journal of Soft Computing and Data Mining.
+This repository accompanies the manuscript (on submission) to JSCDM.
 
 It contains the information needed to rebuild the leaf-grouped train / validation / test split used in the study from the publicly available New Plant Diseases (NPD) dataset. **No images are redistributed.** You download NPD yourself; the script copies the files byte for byte into the three subsets and checks every file against its SHA-256.
 

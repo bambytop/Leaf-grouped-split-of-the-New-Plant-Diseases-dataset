@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 rebuild_split.py — rebuild the leaf-grouped split of the New Plant Diseases dataset (NPD) used in
-"A Data-Centric Pipeline for Hard Classes in Leaf Disease Classification: A Multi-Seed Audit of Performance
-and Grad-CAM Attention" (Priambodo, Fadlil & Sunardi). No image is redistributed: this script only reads the
+a manuscript submitted for publication. No image is redistributed: this script only reads the
 NPD files that you download yourself and copies them byte for byte into train / valid / test.
 
 Two modes (set MODE):

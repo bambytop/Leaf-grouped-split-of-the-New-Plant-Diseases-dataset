@@ -124,7 +124,7 @@ If you use this split, please cite the article (details will be added on publica
 
 ## Licence
 
-<!-- Choose a licence for the code and the assignment file (for example MIT for the code). The NPD images remain under the terms of their original source. -->
+MIT
 
 ## Contact
 

@@ -3,8 +3,7 @@
 compute_iqa_flags.py — recompute the leaf-aware quality filter of P1 (Section 3.2) from the images and
 compare the decisions with the released iqa_flags.csv.
 
-Accompanies "A Data-Centric Pipeline for Hard Classes in Leaf Disease Classification: A Multi-Seed Audit
-of Performance and Grad-CAM Attention" (Priambodo, Fadlil & Sunardi).
+Accompanies a manuscript submitted for publication.
 
 Definition (as used in the article)
   leaf pixels : HSV saturation S > 30 and value V > 50 (OpenCV HSV, 0-255 scale)

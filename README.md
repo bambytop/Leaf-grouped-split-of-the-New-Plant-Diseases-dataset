@@ -1,6 +1,6 @@
 # Leaf-grouped split of the New Plant Diseases dataset
 
-This repository accompanies the manuscript (on submission) to JSCDM.
+This repository accompanies the manuscript on submission 
 
 It contains the information needed to rebuild the leaf-grouped train / validation / test split used in the study from the publicly available New Plant Diseases (NPD) dataset. **No images are redistributed.** You download NPD yourself; the script copies the files byte for byte into the three subsets and checks every file against its SHA-256.
 
@@ -18,8 +18,6 @@ NPD is an offline-augmented version of PlantVillage: each source leaf appears se
 | `build_p1.py` | Builds the pipeline training set P1 (quality filter and targeted augmentation, Section 3.2) |
 | `iqa_flags.csv` | Quality-filter decision for each hard-class training image, as used in the article |
 | `compute_iqa_flags.py` | Recomputes the filter decisions from the images and compares them with `iqa_flags.csv` |
-
-<!-- Add the other materials released with the article here (protocol and deviation log, training and analysis scripts, cohort definitions, per-image metric files), with one line each. -->
 
 ## Requirements
 
@@ -105,8 +103,7 @@ Expected totals: 17,993 of 18,594 hard-class images kept; P1 holds 149,114 image
 
 The filter scores each hard-class image by the variance of the HSV value channel over leaf pixels (S > 30 and V > 50) and removes images with a variance of at most 400 (at most 150 for Tomato bacterial spot); Potato healthy is not filtered. `compute_iqa_flags.py` recomputes these decisions. Because the variance can differ slightly between platforms, images very close to the threshold may change side; `build_p1.py` therefore reads the released decisions.
 
-Augmented images can differ at byte level with other Pillow or NumPy versions; the file counts and the parameters in `build_manifest.csv` do not. The article's build used:
-<!-- paste the content of build_env.txt (Python, Pillow, NumPy, pandas versions) -->
+Augmented images can differ at byte level with other Pillow or NumPy versions; the file counts and the parameters in `build_manifest.csv` do not. The library versions of the original build were not recorded; the release was verified with Pillow 12.3.0 and NumPy 2.5.1 (see Verification).
 
 ## Verification
 
@@ -124,8 +121,11 @@ If you use this split, please cite the article (details will be added on publica
 
 ## Licence
 
-MIT
+- Code (`rebuild_split.py`, `build_p1.py`, `compute_iqa_flags.py`): MIT License.
+- Data files (`split_assignment.csv`, `split_assignment.sha256`, `iqa_flags.csv`): Creative Commons Attribution 4.0 International (CC BY 4.0), <https://creativecommons.org/licenses/by/4.0/>.
+
+These files contain file names, hashes and split decisions only. The NPD images are not redistributed and remain under the terms of their original source.
 
 ## Contact
 
-Bambang Priambodo, Doctoral Program in Informatics, Universitas Ahmad Dahlan, Yogyakarta, Indonesia. <!-- add e-mail -->
+Bambang Priambodo, Doctoral Program in Informatics, Universitas Ahmad Dahlan, Yogyakarta, Indonesia.

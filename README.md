@@ -1,6 +1,6 @@
 # Leaf-grouped split of the New Plant Diseases dataset
 
-This repository accompanies the manuscript on submission 
+This repository accompanies a manuscript submitted for publication.
 
 It contains the information needed to rebuild the leaf-grouped train / validation / test split used in the study from the publicly available New Plant Diseases (NPD) dataset. **No images are redistributed.** You download NPD yourself; the script copies the files byte for byte into the three subsets and checks every file against its SHA-256.
 
@@ -16,7 +16,7 @@ NPD is an offline-augmented version of PlantVillage: each source leaf appears se
 | `split_assignment.csv` | One row per image: source folder, source-leaf key, subset and SHA-256 |
 | `split_assignment.sha256` | Checksum of the assignment |
 | `build_p1.py` | Builds the pipeline training set P1 (quality filter and targeted augmentation, Section 3.2) |
-| `iqa_flags.csv` | Quality-filter decision for each hard-class training image, as used in the article |
+| `iqa_flags.csv` | Quality-filter decision for each hard-class training image, as used in the manuscript |
 | `compute_iqa_flags.py` | Recomputes the filter decisions from the images and compares them with `iqa_flags.csv` |
 
 ## Requirements
@@ -44,7 +44,7 @@ NPD is an offline-augmented version of PlantVillage: each source leaf appears se
 The script copies every image to `OUT_ROOT/{train,valid,test}/<class>/<file>` and ends with
 
 ```
-OK: rebuilt split is byte-identical to the one used in the article.
+OK: rebuilt split is byte-identical to the one used in the manuscript.
 ```
 
 If any file is missing or differs, it stops and lists the files in `missing_files.txt` or `hash_mismatch.txt` inside `OUT_ROOT`.
@@ -79,13 +79,13 @@ The checksum is computed from the text of one line per image, `class_folder|file
 | `npd_subset` | NPD folder the file comes from: `train` or `valid` (the NPD `test` folder, 33 images, is not used) |
 | `base` | Source-leaf key: the file stem with augmentation suffixes removed; all copies of a leaf share it |
 | `split` | Subset in this study: `train`, `valid` or `test` |
-| `forced_test` | `True` for the 153 source leaves (449 images) assigned to test before the random allocation, for use in a related study; the article also reports performance without them |
+| `forced_test` | `True` for the 153 source leaves (449 images) assigned to test before the random allocation, for use in a related study; the manuscript also reports performance without them |
 | `dst_name` | File name in the rebuilt folder |
 | `sha256` | SHA-256 of the image file |
 
 ## How the split was made
 
-All images of the NPD `train` and `valid` folders were pooled. Within each class, source-leaf groups were shuffled with seed 1337 and allocated whole to the test, validation and training subsets until each held about 12%, 20% and 68% of the class's images. The 153 forced leaves were placed in test before the allocation. Section 3.1 of the article gives the details.
+All images of the NPD `train` and `valid` folders were pooled. Within each class, source-leaf groups were shuffled with seed 1337 and allocated whole to the test, validation and training subsets until each held about 12%, 20% and 68% of the class's images. The 153 forced leaves were placed in test before the allocation. Section 3.1 of the manuscript gives the details.
 
 ## Training sets B0 and P1
 
@@ -110,11 +110,11 @@ Augmented images can differ at byte level with other Pillow or NumPy versions; t
 On 3 December 2026 the release was tested from a fresh NPD download:
 
 - `rebuild_split.py`: 0 missing files, 0 hash mismatches, and the same assignment checksum.
-- `build_p1.py` (Pillow 12.3.0, NumPy 2.5.1): the same 149,114 file names as the P1 training folder used in the article. All 59,149 original images and 89,964 of the 89,965 augmented copies were byte-identical; one contrast-adjusted copy differed in 12 pixels by one intensity level, a rounding difference between library versions, with identical parameters.
+- `build_p1.py` (Pillow 12.3.0, NumPy 2.5.1): the same 149,114 file names as the P1 training folder used in the manuscript. All 59,149 original images and 89,964 of the 89,965 augmented copies were byte-identical; one contrast-adjusted copy differed in 12 pixels by one intensity level, a rounding difference between library versions, with identical parameters.
 
 ## Citation
 
-If you use this split, please cite the article (details will be added on publication) and the dataset:
+If you use this split, please cite the manuscript (details will be added on publication) and the dataset:
 
 - Bhattarai, S. (2018). *New Plant Diseases Dataset* [Data set]. Kaggle. <https://www.kaggle.com/datasets/vipoooool/new-plant-diseases-dataset>
 - Hughes, D. P., & Salathé, M. (2015). *An open access repository of images on plant health to enable the development of mobile disease diagnostics.* arXiv. <https://doi.org/10.48550/arXiv.1511.08060>

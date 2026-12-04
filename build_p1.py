@@ -2,8 +2,7 @@
 """
 build_p1.py — build the pipeline training set (P1) from the training subset of the leaf-grouped split.
 
-Accompanies "A Data-Centric Pipeline for Hard Classes in Leaf Disease Classification: A Multi-Seed Audit
-of Performance and Grad-CAM Attention" (Priambodo, Fadlil & Sunardi), Section 3.2.
+Accompanies a manuscript submitted for publication, Section 3.2.
 
 Input
   TRAIN_DIR  the train/ folder produced by rebuild_split.py (59,750 images, 38 class folders).
